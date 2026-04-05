@@ -5,7 +5,6 @@ import { cn } from "@/lib/utils"
 import { ChartDisplay } from "@/components/chart-display"
 import { charts } from "@/app/(app)/charts/charts"
 
-export const revalidate = false
 export const dynamic = "force-static"
 export const dynamicParams = false
 

@@ -20,29 +20,16 @@ const description =
   "Beautifully designed, accessible components that you can copy and paste into your apps. Made with React Aria Components and Shadcn tokens."
 
 export const dynamic = "force-static"
-export const revalidate = false
 
 export const metadata: Metadata = {
   title,
   description,
   openGraph: {
-    images: [
-      {
-        url: `/og?title=${encodeURIComponent(
-          title
-        )}&description=${encodeURIComponent(description)}`,
-      },
-    ],
+    images: [{ url: "/og/home" }],
   },
   twitter: {
     card: "summary_large_image",
-    images: [
-      {
-        url: `/og?title=${encodeURIComponent(
-          title
-        )}&description=${encodeURIComponent(description)}`,
-      },
-    ],
+    images: [{ url: "/og/home" }],
   },
 }
 

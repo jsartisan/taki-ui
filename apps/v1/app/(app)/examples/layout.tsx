@@ -14,7 +14,6 @@ import { ThemeSelector } from "@/components/theme-selector"
 import { LinkButton } from "@/registry/new-york/ui/link-button"
 
 export const dynamic = "force-static"
-export const revalidate = false
 
 const title = "Examples"
 const description = "Check out some examples app built using the components."
@@ -23,23 +22,11 @@ export const metadata: Metadata = {
   title,
   description,
   openGraph: {
-    images: [
-      {
-        url: `/og?title=${encodeURIComponent(
-          title
-        )}&description=${encodeURIComponent(description)}`,
-      },
-    ],
+    images: [{ url: "/og/examples" }],
   },
   twitter: {
     card: "summary_large_image",
-    images: [
-      {
-        url: `/og?title=${encodeURIComponent(
-          title
-        )}&description=${encodeURIComponent(description)}`,
-      },
-    ],
+    images: [{ url: "/og/examples" }],
   },
 }
 

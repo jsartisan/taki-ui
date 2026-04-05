@@ -1,3 +1,5 @@
+"use client"
+
 import * as React from "react"
 
 import { siteConfig } from "@/lib/config"
@@ -16,24 +18,28 @@ export function GitHubLink() {
       className="h-8 shadow-none"
     >
       <Icons.gitHub />
-      <React.Suspense fallback={<Skeleton className="h-4 w-8" />}>
-        <StarsCount />
-      </React.Suspense>
+      <StarsCount />
     </LinkButton>
   )
 }
 
-export async function StarsCount() {
-  const data = await fetch("https://api.github.com/repos/jsartisan/taki-ui", {
-    next: { revalidate: 86400 }, // Cache for 1 day (86400 seconds)
-  })
-  const json = await data.json()
+function StarsCount() {
+  const [stars, setStars] = React.useState<number | null>(null)
+
+  React.useEffect(() => {
+    fetch("https://api.github.com/repos/jsartisan/taki-ui")
+      .then((res) => res.json())
+      .then((data) => setStars(data.stargazers_count))
+      .catch(() => {})
+  }, [])
+
+  if (stars === null) {
+    return <Skeleton className="h-4 w-8" />
+  }
 
   return (
     <span className="text-muted-foreground text-xs tabular-nums">
-      {json.stargazers_count >= 1000
-        ? `${(json.stargazers_count / 1000).toFixed(1)}k`
-        : json.stargazers_count.toLocaleString()}
+      {stars >= 1000 ? `${(stars / 1000).toFixed(1)}k` : stars.toLocaleString()}
     </span>
   )
 }

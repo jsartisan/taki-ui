@@ -15,7 +15,6 @@ import { LinePattern } from "@/components/line-pattern"
 import { BadgeLink } from "@/registry/new-york/ui/badge"
 import { LinkButton } from "@/registry/new-york/ui/link-button"
 
-export const revalidate = false
 export const dynamic = "force-static"
 export const dynamicParams = false
 
@@ -49,9 +48,7 @@ export async function generateMetadata(props: {
       url: absoluteUrl(page.url),
       images: [
         {
-          url: `/og?title=${encodeURIComponent(
-            doc.title
-          )}&description=${encodeURIComponent(doc.description)}`,
+          url: params.slug ? `/og/docs--${params.slug.join("--")}` : "/og/docs",
         },
       ],
     },
@@ -61,9 +58,7 @@ export async function generateMetadata(props: {
       description: doc.description,
       images: [
         {
-          url: `/og?title=${encodeURIComponent(
-            doc.title
-          )}&description=${encodeURIComponent(doc.description)}`,
+          url: params.slug ? `/og/docs--${params.slug.join("--")}` : "/og/docs",
         },
       ],
       creator: "@shadcn",

@@ -1,5 +1,34 @@
 import { ImageResponse } from "next/og"
 
+import { source } from "@/lib/source"
+
+const staticPages: Record<string, { title: string; description: string }> = {
+  home: {
+    title: "It's Shadcn but with React Aria",
+    description:
+      "Beautifully designed, accessible components that you can copy and paste into your apps. Made with React Aria Components and Shadcn tokens.",
+  },
+  examples: {
+    title: "Examples",
+    description: "Check out some examples app built using the components.",
+  },
+  themes: {
+    title: "Pick a Color. Make it yours.",
+    description:
+      "Try our hand-picked themes. Copy and paste them into your project. New theme editor coming soon.",
+  },
+  charts: {
+    title: "Beautiful Charts & Graphs",
+    description:
+      "A collection of ready-to-use chart components built with Recharts. From basic charts to rich data displays, copy and paste into your apps.",
+  },
+  colors: {
+    title: "Tailwind Colors in Every Format",
+    description:
+      "The complete Tailwind color palette in HEX, RGB, HSL, CSS variables, and classes. Ready to copy and paste into your project.",
+  },
+}
+
 async function loadAssets(): Promise<
   { name: string; data: Buffer; weight: 400 | 600; style: "normal" }[]
 > {
@@ -8,9 +37,9 @@ async function loadAssets(): Promise<
     { base64Font: mono },
     { base64Font: semibold },
   ] = await Promise.all([
-    import("./geist-regular-otf.json").then((mod) => mod.default || mod),
-    import("./geistmono-regular-otf.json").then((mod) => mod.default || mod),
-    import("./geist-semibold-otf.json").then((mod) => mod.default || mod),
+    import("../geist-regular-otf.json").then((mod) => mod.default || mod),
+    import("../geistmono-regular-otf.json").then((mod) => mod.default || mod),
+    import("../geist-semibold-otf.json").then((mod) => mod.default || mod),
   ])
 
   return [
@@ -35,10 +64,43 @@ async function loadAssets(): Promise<
   ]
 }
 
-export async function GET(request: Request) {
-  const { searchParams } = new URL(request.url)
-  const title = searchParams.get("title")
-  const description = searchParams.get("description")
+export function generateStaticParams() {
+  const staticParams = Object.keys(staticPages).map((key) => ({
+    slug: key,
+  }))
+
+  const docsParams = source.generateParams().map((param) => ({
+    slug: param.slug.length ? `docs--${param.slug.join("--")}` : "docs",
+  }))
+
+  return [...staticParams, ...docsParams]
+}
+
+export async function GET(
+  _req: Request,
+  { params }: { params: Promise<{ slug: string }> }
+) {
+  const { slug } = await params
+
+  let title: string | undefined
+  let description: string | undefined
+
+  if (staticPages[slug]) {
+    ;({ title, description } = staticPages[slug])
+  } else if (slug === "docs" || slug.startsWith("docs--")) {
+    const docSlug = slug === "docs" ? undefined : slug.slice(6).split("--")
+    const page = source.getPage(docSlug)
+    if (page) {
+      title = page.data.title as string
+      description = page.data.description as string
+    }
+  }
+
+  if (!title) {
+    title = "taki-ui"
+    description =
+      "Beautifully designed, accessible components built with React Aria."
+  }
 
   const [fonts] = await Promise.all([loadAssets()])
 
