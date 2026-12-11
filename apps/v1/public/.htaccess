@@ -1,0 +1,29 @@
+Options -Indexes
+DirectoryIndex index.html
+ErrorDocument 404 /404.html
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule ^components/?$ /docs/components/ [L,R=301]
+  RewriteRule ^docs/primitives/(.*)$ /docs/components/$1 [L,R=301]
+  RewriteRule ^figma/?$ /docs/figma/ [L,R=301]
+  RewriteRule ^sidebar/?$ /docs/components/sidebar/ [L,R=301]
+  RewriteRule ^docs/components/accordion/?$ /docs/components/disclosure-group/ [L,R=301]
+  RewriteRule ^docs/components/alert-dialog/?$ /docs/components/dialog/#alert-dialog [L,R=301,NE]
+  RewriteRule ^docs/components/collapsible/?$ /docs/components/disclosure/ [L,R=301]
+  RewriteRule ^docs/components/context-menu/?$ /docs/components/menu/ [L,R=301]
+  RewriteRule ^docs/components/dropdown-menu/?$ /docs/components/menu/ [L,R=301]
+  RewriteRule ^react-19/?$ /docs/react-19/ [L,R=301]
+  RewriteRule ^charts/?$ /charts/area/ [L,R=301]
+  RewriteRule ^view/styles/[^/]+/([^/]+)/?$ /view/$1/ [L,R=301]
+  RewriteRule ^docs/(.+)\.mdx$ /docs/$1.md [L,R=301]
+  RewriteRule ^mcp/?$ /docs/mcp/ [L,R=302]
+  RewriteCond %{DOCUMENT_ROOT}/llm/$1.md -f
+  RewriteRule ^docs/(.+)\.md$ /llm/$1.md [L]
+</IfModule>
+
+<IfModule mod_headers.c>
+  <If "%{REQUEST_URI} =~ m#^/_next/static/#">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </If>
+</IfModule>
